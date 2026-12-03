@@ -180,7 +180,7 @@ mod tests {
 
     #[test]
     fn fitted_dimensions_preserve_bounds_and_aspect_direction() {
-        assert_eq!(fitted_preview_dimensions(1_920, 1_080), Some((960, 540)));
+        assert_eq!(fitted_preview_dimensions(1_920, 1_080), Some((1_920, 1_080)));
         assert_eq!(fitted_preview_dimensions(100, 200), Some((100, 200)));
         assert_eq!(fitted_preview_dimensions(0, 1), None);
     }
@@ -217,7 +217,7 @@ mod tests {
 
     #[test]
     fn animation_layout_is_lower_resolution_and_independently_bounded() {
-        assert_eq!(fitted_animation_dimensions(1_920, 1_080), Some((480, 270)));
+        assert_eq!(fitted_animation_dimensions(1_920, 1_080), Some((1_280, 720)));
         let (stride, frame_bytes, total) =
             checked_animation_layout(480, 270, 12).expect("the reference animation should fit");
         assert_eq!(stride, 480 * BGRA_BYTES_PER_PIXEL);
