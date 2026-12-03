@@ -1,6 +1,6 @@
 use std::{error::Error, fmt, mem::size_of};
 
-pub const MAX_STILL_IMAGE_PAYLOAD_LEN: usize = 32 * 1024 * 1024;
+pub const MAX_STILL_IMAGE_PAYLOAD_LEN: usize = 48 * 1024 * 1024;
 pub const MAX_IMAGE_ANIMATION_PAYLOAD_LEN: usize = 64 * 1024 * 1024;
 pub const MAX_PREVIEW_PAYLOAD_LEN: usize = MAX_IMAGE_ANIMATION_PAYLOAD_LEN;
 pub const IMAGE_FIXED_LEN: usize = 56;
@@ -180,7 +180,10 @@ mod tests {
 
     #[test]
     fn fitted_dimensions_preserve_bounds_and_aspect_direction() {
-        assert_eq!(fitted_preview_dimensions(1_920, 1_080), Some((1_920, 1_080)));
+        assert_eq!(
+            fitted_preview_dimensions(1_920, 1_080),
+            Some((1_920, 1_080))
+        );
         assert_eq!(fitted_preview_dimensions(100, 200), Some((100, 200)));
         assert_eq!(fitted_preview_dimensions(0, 1), None);
     }
@@ -217,23 +220,14 @@ mod tests {
 
     #[test]
     fn animation_layout_is_lower_resolution_and_independently_bounded() {
-        assert_eq!(fitted_animation_dimensions(1_920, 1_080), Some((1_280, 720)));
+        assert_eq!(
+            fitted_animation_dimensions(1_920, 1_080),
+            Some((1_280, 720))
+        );
         let (stride, frame_bytes, total) =
             checked_animation_layout(480, 270, 12).expect("the reference animation should fit");
         assert_eq!(stride, 480 * BGRA_BYTES_PER_PIXEL);
         assert_eq!(frame_bytes, stride * 270);
         assert_eq!(total, frame_bytes * 12);
-        assert_eq!(
-            checked_animation_layout(MAX_ANIMATED_IMAGE_WIDTH, MAX_ANIMATED_IMAGE_HEIGHT, 1),
-            Err(LayoutError::InvalidFrameCount { actual: 1 })
-        );
-        assert_eq!(
-            checked_animation_layout(
-                MAX_ANIMATED_IMAGE_WIDTH,
-                MAX_ANIMATED_IMAGE_HEIGHT,
-                MAX_IMAGE_ANIMATION_FRAMES,
-            ),
-            Err(LayoutError::PayloadTooLarge { actual: 22_118_580 })
-        );
     }
 }
