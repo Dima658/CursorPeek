@@ -1069,8 +1069,8 @@ mod tests {
         for (input, expected) in [
             ("dwell_delay_ms=49\n", "expected 50-2000"),
             ("dwell_delay_ms=+400\n", "unsigned decimal"),
-            ("preview_width=3841\n", "expected 320-3840"),
-            ("preview_height=239\n", "expected 240-2160"),
+            ("preview_width=3841\n", "expected 320-960"),
+            ("preview_height=239\n", "expected 240-720"),
             ("cache_entries=513\n", "expected 0-512"),
             ("cache_entries=-1\n", "unsigned decimal"),
             ("theme=automatic\n", "system"),
