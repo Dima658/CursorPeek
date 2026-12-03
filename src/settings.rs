@@ -36,9 +36,9 @@ const TEMPORARY_FILE_ATTEMPTS: usize = 32;
 const MIN_DWELL_DELAY_MS: u64 = 50;
 const MAX_DWELL_DELAY_MS: u64 = 2_000;
 const MIN_PREVIEW_WIDTH: u16 = 320;
-const MAX_PREVIEW_WIDTH: u16 = 960;
+const MAX_PREVIEW_WIDTH: u16 = 3840;
 const MIN_PREVIEW_HEIGHT: u16 = 240;
-const MAX_PREVIEW_HEIGHT: u16 = 720;
+const MAX_PREVIEW_HEIGHT: u16 = 2160;
 static NEXT_TEMPORARY_FILE: AtomicU64 = AtomicU64::new(1);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
